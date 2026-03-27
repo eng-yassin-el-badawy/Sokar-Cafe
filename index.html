@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Borel&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Rakkas&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Sokar Café</title>
+  </head>
+  <body>
+    <header>
+      <a href=""><i class="fa-solid fa-laptop-code"></i></a>
+      <i class="fa-solid fa-share-from-square" id="shareIcon" title="Share"></i>
+    </header>
+
+    <section class="hero">
+      <img src="images/logo.jpg" alt="logo" />
+      <h1 class="en">Sokar Café</h1>
+      <h1 class="ar">كافيه سُكر</h1>
+      <p>Girls & Family cafe</p>
+    </section>
+
+    <section class="card-container">
+      <a href="about.html"
+        ><div class="card">
+          <i class="fa-solid fa-circle-info"></i>
+          <h2>About Sokar</h2>
+        </div></a
+      >
+      <a href="menu.html"
+        ><div class="card">
+          <i class="fa-solid fa-scroll"></i>
+          <h2>Menu</h2>
+        </div></a
+      >
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSc33N5jRD-9g50_LN0IsyoGZ9X1m1E1qT5NwNIky-BfqyKIGA/viewform?usp=header"
+        target="_blank"
+        ><div class="card">
+          <i class="fa-solid fa-comments"></i>
+          <h2>Contact Us</h2>
+        </div>
+      </a>
+      <a href="location.html"
+        ><div class="card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h2>Our Location</h2>
+        </div>
+      </a>
+
+      <div class="social">
+        <a
+          href="https://www.facebook.com/profile.php?id=61574274647827"
+          target="_blank"
+          ><i class="fa-brands fa-facebook"></i
+        ></a>
+        <a
+          href="https://www.instagram.com/sokar__cafe?igsh=bjZvc214cDUweWVh&fbclid=IwY2xjawQyHbNleHRuA2FlbQIxMABicmlkETFqTzM0SmswUE9tYnk2S09sc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHjJgfy2xH9Xsnju6idRtQJYLQ0avJWoMt-rbqua9IxMw8DN7Od_OW-89bJqH_aem_RXXxVLZ8aL_XjT2MP3U83w"
+          target="_blank"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a
+          href="https://www.tiktok.com/@sokarcafe1?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          ><i class="fa-brands fa-tiktok"></i
+        ></a>
+        <a href="https://wa.me/201128788246" target="_blank"
+          ><i class="fa-brands fa-whatsapp"></i
+        ></a>
+        <a href="tel:+2011 42655000"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Sokar Café . All Rights Reserved</p>
+      <p>website Designed by Eng / yassin El-badawy</p>
+    </footer>
+  </body>
+
+  <script>
+    const shareIcon = document.getElementById("shareIcon");
+
+    shareIcon.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Our Cafe ☕",
+            text: "Check out our menu and experience!",
+            url: window.location.href,
+          });
+        } catch (err) {
+          console.log("Share failed:", err);
+        }
+      } else {
+        navigator.clipboard
+          .writeText(window.location.href)
+          .then(() => alert("Link copied!"))
+          .catch(() => alert("Unable to copy link"));
+      }
+    });
+  </script>
+</html>
